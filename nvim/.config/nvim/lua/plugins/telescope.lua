@@ -14,6 +14,17 @@ return {
     { "<leader>pf", "<cmd>Telescope find_files<cr>", desc = "Find files" },
     { "<C-p>", "<cmd>Telescope git_files<cr>", desc = "Find git files" },
     { "<leader>pg", "<cmd>Telescope live_grep<cr>", desc = "Grep project" },
+    {
+      "<leader>pG",
+      function()
+        vim.ui.input({ prompt = "Buscar en carpeta: ", completion = "dir" }, function(dir)
+          if dir and dir ~= "" then
+            require("telescope.builtin").live_grep({ search_dirs = { dir } })
+          end
+        end)
+      end,
+      desc = "Grep in directory",
+    },
     { "<leader>pb", "<cmd>Telescope buffers<cr>", desc = "Open buffers" },
     { "<leader>ph", "<cmd>Telescope help_tags<cr>", desc = "Help tags" },
     { "<leader>pd", "<cmd>Telescope diagnostics<cr>", desc = "Diagnostics" },
