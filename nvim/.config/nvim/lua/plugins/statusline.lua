@@ -1,4 +1,3 @@
--- Status line: current mode, git branch, diagnostics count, file position.
 return {
   "nvim-lualine/lualine.nvim",
   dependencies = { "codeowners.nvim" },
@@ -13,6 +12,7 @@ return {
       globalstatus = true, -- one bar for all splits, not one each
     },
     sections = {
+      lualine_b = {},
       lualine_c = {
         { "filename", path = 1 }, -- path relative to cwd
         function()
