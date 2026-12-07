@@ -13,6 +13,7 @@ return {
 		{ "<leader>gp", "<cmd>Octo pr list<cr>", desc = "GitHub: list PRs" },
 		{ "<leader>gi", "<cmd>Octo issue list<cr>", desc = "GitHub: list issues" },
 		{ "<leader>gr", "<cmd>Octo review start<cr>", desc = "GitHub: start review" },
+		{ "<leader>gb", "<cmd>Octo review browse<cr>", desc = "GitHub: browse PR review" },
 		{ "<leader>gs", "<cmd>Octo pr search<cr>", desc = "GitHub: search PRs" },
 	},
 	opts = {
