@@ -171,3 +171,10 @@ export QT_QPA_PLATFORM=wayland
 
 # draw.io (Flatpak)
 alias drawio='flatpak run com.jgraph.drawio.desktop'
+
+# Sentry completion installed by the CLI.
+if [[ -o interactive && -r "$HOME/.local/share/zsh/site-functions/_sentry" ]]; then
+  fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+  autoload -Uz _sentry
+  compdef _sentry sentry
+fi
