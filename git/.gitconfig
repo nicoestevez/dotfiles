@@ -6,3 +6,5 @@
 # On a new machine, create ~/.gitconfig.local with a [user] section.
 [include]
 	path = ~/.gitconfig.local
+[safe]
+	directory = /usr/src/app
