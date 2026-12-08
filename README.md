@@ -15,6 +15,7 @@ Each folder is a stow "package" whose internal structure mirrors `$HOME`. Runnin
 | `vscode/` | `.config/Code/User/settings.json` | VS Code user settings (extensions listed in `vscode/extensions.txt`) |
 | `kitty/` | `.config/kitty/kitty.conf` | Kitty as the outer terminal for herdr (FiraCode Nerd Font, graphics protocol, hidden tab bar) |
 | `herdr/` | `.config/herdr/config.toml` | [herdr](https://herdr.dev) terminal multiplexer (catppuccin theme, `ctrl+s` prefix, vim-style pane navigation) |
+| `codex/` | `.codex/AGENTS.md`, `.codex/config.toml` | Global Codex instructions and shared settings |
 
 ## Requirements
 
@@ -89,6 +90,10 @@ And create `~/.gitconfig.local`:
 </details>
 
 ## Machine-specific configuration
+
+To set up Codex on another machine, copy `codex/.codex/config.toml` into its Codex configuration directory (`CODEX_HOME` or `~/.codex`). Review any existing configuration before replacing it. Use a regular file because Codex can write machine-specific settings to it.
+
+Put machine-specific CLI settings in `local.config.toml` in the same directory. When that file exists, `.zshrc` adds the `codex --profile local` alias. Keep this profile out of the repository.
 
 Anything specific to a single machine (private aliases, secrets, unusual paths) **does not belong in this repo**:
 

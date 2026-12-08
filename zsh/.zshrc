@@ -159,6 +159,10 @@ if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-clou
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 export EDITOR=nvim
 
+if [[ -r "${CODEX_HOME:-$HOME/.codex}/local.config.toml" ]]; then
+  alias codex='codex --profile local'
+fi
+
 # Machine-specific config (not versioned): aliases, secrets, local paths.
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 

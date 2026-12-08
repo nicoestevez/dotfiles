@@ -1,0 +1,23 @@
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+sandbox_mode = "workspace-write"
+project_doc_max_bytes = 65536
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
+service_tier = "default"
+
+[tui]
+alternate_screen = "never"
+
+status_line = ["model-with-reasoning", "fast-mode", "five-hour-limit", "weekly-limit", "context-remaining", "context-window-size", "pull-request-number", "project-name", "git-branch"]
+vim_mode_default = true
+resume_cwd = "current"
+
+[features]
+hooks = true
+memories = true
+memory_tool = true
+
+
+[sandbox_workspace_write]
+network_access = true
