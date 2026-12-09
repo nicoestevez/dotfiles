@@ -29,6 +29,15 @@ return {
     image = { enabled = true },
     -- Toggleable terminal. State persists: hide it and the shell keeps running.
     terminal = {},
+    lazygit = {
+      config = {
+        os = {
+          editInTerminal = false,
+          edit = [[nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}}]],
+          editAtLine = [[nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}} && nvim --server "$NVIM" --remote-send ":{{line}}<CR>"]],
+        },
+      },
+    },
   },
   keys = {
     -- Ctrl+/ toggles the terminal from normal mode and from inside it.
